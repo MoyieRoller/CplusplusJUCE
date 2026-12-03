@@ -3,7 +3,7 @@
 HelloJuceAudioProcessorEditor::HelloJuceAudioProcessorEditor(HelloJuceAudioProcessor& processor)
     : AudioProcessorEditor(processor)
 {
-    setSize(400, 240);
+    setSize(1000, 240);
 }
 
 void HelloJuceAudioProcessorEditor::paint(juce::Graphics& g)

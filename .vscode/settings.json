@@ -1,4 +1,5 @@
 {
     "lldb-dap.executable-path": "/opt/homebrew/opt/lldb/bin/lldb-dap",
-    "cmake.sourceDirectory": "/Users/moyie/Documents/Git/CplusplusJUCE/setup"
+    "cmake.sourceDirectory": "/Users/moyie/Documents/Git/CplusplusJUCE/setup",
+    "C_Cpp.errorSquiggles": "disabled"
 }

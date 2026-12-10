@@ -3,13 +3,13 @@
 HelloJuceAudioProcessorEditor::HelloJuceAudioProcessorEditor(HelloJuceAudioProcessor &processor)
     : AudioProcessorEditor(processor)
 {
-    // TODO: update, um jeweilige Components zu erstellen -> circle, squre, etc.
-
-    addAndMakeVisible(shapes.add(new ShapeComponent(juce::Colours::red)));
-    addAndMakeVisible(shapes.add(new ShapeComponent(juce::Colours::blue)));
-    addAndMakeVisible(shapes.add(new ShapeComponent(juce::Colours::green)));
-    addAndMakeVisible(shapes.add(new ShapeComponent(juce::Colours::yellow)));
-
+    DBG ("HEEEEY");
+    
+    addAndMakeVisible (shapes.add (new ExampleComponent (juce::Colours::red)));
+    addAndMakeVisible (shapes.add (new ExampleComponent (juce::Colours::blue)));
+    addAndMakeVisible (shapes.add (new ExampleComponent (juce::Colours::green)));
+    // addAndMakeVisible (shapes.add (new ExampleComponent (juce::Colours::yellow)));
+    
     setSize(400, 240);
 }
 
@@ -21,41 +21,46 @@ void HelloJuceAudioProcessorEditor::paint(juce::Graphics &g)
     g.drawText("Hello JUCE", getLocalBounds(), juce::Justification::centred);
 }
 
-void HelloJuceAudioProcessorEditor::resized()
+void HelloJuceAudioProcessorEditor::resized ()
 {
-    int numColumn = 2;
-    int numRows = (int)ceil(shapes.size() / (float)numColumn);
+    int numColumns = 2;
+    int numRows = (int)ceil(shapes.size () / (float)numColumns);
 
-    auto bounds = getLocalBounds();
-
-    int vShape = bounds.getWidth() / numColumn;
-    int hShape = bounds.getHeight() / numRows;
+    auto bounds = getLocalBounds ();
+    
+    auto wShape = bounds.getWidth () / numColumns;
+    auto hShape = bounds.getHeight () / numRows;
 
     int shapeIndex = 0;
-    for (int x = 0; x < numColumn; x++)
+    
+    for (int x = 0; x < numColumns; x++)
     {
-        auto columnBounds = bounds.removeFromLeft(vShape);
+        auto columnBounds = bounds.removeFromLeft (wShape);
+
         for (int y = 0; y < numRows; y++)
         {
-            // ist ein Pointer, folgender Typ: ShapeComponent *
+            // ShapeComponent *
             auto shape = shapes[shapeIndex++];
 
             if (shape == nullptr)
-                continue;
+                continue; // 
 
-            auto sBounds = columnBounds.removeFromTop(hShape);
-            shape->setBounds(sBounds);
+            auto sBounds = columnBounds.removeFromTop (hShape);
+
+            shape->setBounds (sBounds);
         }
     }
 }
 
-ShapeComponent::ShapeComponent(juce::Colour backgroundColour_)
-    : backgroundColour(backgroundColour_)
+ShapeComponent::ShapeComponent (juce::Colour backgroundColour_)
+:
+backgroundColour (backgroundColour_)
 {
+    
 }
 
-void ShapeComponent::paint(juce::Graphics &g)
+void ShapeComponent::paint (juce::Graphics& g)
 {
-    // g.fillAll(backgroundColour);
-    paintShape(g);
+    paintShape (g);
 }
+

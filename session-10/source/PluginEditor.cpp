@@ -62,15 +62,25 @@ void ShapeComponent::paint(juce::Graphics &g)
     paintShape(g);
 }
 
+// void ShapeComponent::mouseDown(const juce::MouseEvent &e)
+// {
+//     DBG("Clicked " + name);
+
+//     // geht nicht, sad
+//     if (getAlpha() >= 1)
+//         animator.fadeOut(this, 1312);
+//     else
+//         animator.fadeIn(this, 161);
+// }
+
 void ShapeComponent::mouseDown(const juce::MouseEvent &e)
 {
-    DBG("Clicked " + name);
+    dragger.startDraggingComponent(this, e);
+}
 
-    // geht nicht, sad
-    if (getAlpha() >= 1)
-        animator.fadeOut(this, 1312);
-    else
-        animator.fadeIn(this, 161);
+void ShapeComponent::mouseDrag(const juce::MouseEvent &e)
+{   
+    dragger.dragComponent(this, e, nullptr);
 }
 
 CircleComponent::CircleComponent(juce::Colour backgroundColour)

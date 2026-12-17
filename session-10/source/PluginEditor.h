@@ -17,6 +17,8 @@ public:
 
     void mouseDown(const juce::MouseEvent &e) override;
 
+    void mouseDrag(const juce::MouseEvent &e) override;
+
 protected:
     juce::String name;
     juce::Colour backgroundColour;
@@ -25,6 +27,8 @@ private:
     void paint(Graphics &g) override;
     
     juce::ComponentAnimator animator;
+
+    juce::ComponentDragger dragger;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(ShapeComponent)
 };
